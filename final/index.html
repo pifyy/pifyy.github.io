@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phone Number Die</title>
+</head>
+<body>
+  <h1>Enter Your Phone Number</h1>
+  <p>Roll the die for each digit. You can choose to keep the digit you rolled to build your phone number or dispose of it and roll again.</p>
+  <p>Tip: press <kbd>Space</kbd> to roll the die. Pressing it again throws away the current digit and rolls again.</p>
+
+  <p>Phone number: <strong id="number">(___) ___-____</strong></p>
+
+  <p>Die: <span id="die">?</span></p>
+
+  <button id="roll">Roll digit 1 of 10</button>
+  <button id="dispose" disabled>Dispose</button>
+  <button id="keep" disabled>Keep</button>
+  <br><br>
+  <button id="reset">Start over</button>
+  <button id="submit" disabled>Submit</button>
+
+  <p id="message"></p>
+
+  <script src="phone-dice.js"></script>
+</body>
+</html>
