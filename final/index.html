@@ -4,24 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Phone Number Die</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Enter Your Phone Number</h1>
-  <p>Roll the die for each digit. You can choose to keep the digit you rolled to build your phone number or dispose of it and roll again.</p>
-  <p>Tip: press <kbd>Space</kbd> to roll the die. Pressing it again throws away the current digit and rolls again.</p>
+  <main class="card">
 
-  <p>Phone number: <strong id="number">(___) ___-____</strong></p>
+    <header class="intro">
+      <h1>Dial Your Phone #</h1>
+      <p>Roll the die for each digit. You can choose to keep the digit you rolled to build your phone number or dispose of it and roll again.</p>
+    </header>
 
-  <p>Die: <span id="die">?</span></p>
+    <!-- Decorative phone: base, coiled cord, handset (pure CSS shapes) -->
+    <div class="phone" aria-hidden="true">
+      <div class="phone-base"></div>
+      <div class="phone-cord"></div>
+      <div class="phone-handset"></div>
+    </div>
 
-  <button id="roll">Roll digit 1 of 10</button>
-  <button id="dispose" disabled>Dispose</button>
-  <button id="keep" disabled>Keep</button>
-  <br><br>
-  <button id="reset">Start over</button>
-  <button id="submit" disabled>Submit</button>
+    <section class="number-display" aria-label="Your phone number">
+      <p class="label">Phone number</p>
+      <strong id="number" class="number">(___) ___-____</strong>
+    </section>
 
-  <p id="message"></p>
+    <section class="roller" aria-label="Die roller">
+      <div class="die-area">
+        <span id="die" class="die" aria-live="polite">?</span>
+        <p class="tip">Press the button below or <kbd>Space</kbd> to roll. Pressing <kbd>Space</kbd> again throws away the current digit and rolls again.</p>
+      </div>
+
+      <button id="roll" class="button button-roll">Roll digit 1 of 10</button>
+
+      <div class="choice">
+        <button id="keep" class="button button-keep" disabled>Keep</button>
+        <button id="dispose" class="button button-dispose" disabled>Dispose</button>
+      </div>
+    </section>
+
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <footer class="actions">
+      <button id="reset" class="button button-ghost">Start over</button>
+      <button id="submit" class="button button-submit" disabled>Submit</button>
+    </footer>
+
+  </main>
 
   <script src="phone-dice.js"></script>
 </body>

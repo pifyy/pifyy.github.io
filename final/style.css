@@ -1,0 +1,363 @@
+/* =========================================================
+   Phone Number Die — styles
+   Built on the Pifyy Design System (WA14)
+   ========================================================= */
+
+:root {
+  /* Core palette (from WA14) */
+  --color-primary: #C8102E;    /* Bright Red */
+  --color-secondary: #2ECC40;  /* Go Green */
+  --color-accent: #F2B705;     /* Gold */
+  --color-neutral: #1C1C1C;    /* Charcoal */
+  --color-highlight: #F5F2EE;  /* Off-White */
+
+  --color-background: color-mix(in srgb, var(--color-neutral) 10%, white);
+  --color-text-dark: var(--color-neutral);
+  --color-text-light: white;
+
+  /* Typography */
+  --font-primary: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-secondary: 'Roboto Mono', monospace;
+
+  /* Spacing */
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 24px;
+  --spacing-lg: 32px;
+  --spacing-xl: 48px;
+
+  /* Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* ---------- Reset & base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  line-height: 1.6;
+  background-color: var(--color-background);
+  color: var(--color-text-dark);
+  padding: var(--spacing-sm);
+  min-height: 100vh;
+}
+
+/* ---------- Card (the sketch's outer box) ---------- */
+.card {
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: var(--color-highlight);
+  border: 2px solid var(--color-neutral);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md) var(--spacing-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-align: center;
+}
+
+/* ---------- Header ---------- */
+.intro h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-xs);
+}
+
+.intro p {
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+/* ---------- Decorative phone (Sketch 2) ---------- */
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* Phone base: trapezoid */
+.phone-base {
+  flex: 0 0 auto;
+  width: 56px;
+  height: 44px;
+  background-color: var(--color-primary);
+  clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%);
+  border-radius: var(--radius-sm);
+}
+
+/* Coiled cord: a row of repeating rings */
+.phone-cord {
+  flex: 1 1 auto;
+  height: 18px;
+  min-width: 60px;
+  background-image: radial-gradient(circle,
+      transparent 4px,
+      var(--color-primary) 4px,
+      var(--color-primary) 6px,
+      transparent 6px);
+  background-size: 12px 18px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+
+/* Handset: a bar with a bump on each end */
+.phone-handset {
+  flex: 0 0 auto;
+  position: relative;
+  width: 90px;
+  height: 14px;
+  background-color: var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.phone-handset::before,
+.phone-handset::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 24px;
+  height: 18px;
+  background-color: var(--color-primary);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.phone-handset::before { left: 0; }
+.phone-handset::after  { right: 0; }
+
+/* ---------- Phone number display ---------- */
+.number-display {
+  width: 100%;
+}
+
+.label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: color-mix(in srgb, var(--color-text-dark) 70%, transparent);
+}
+
+.number {
+  display: block;
+  font-family: var(--font-secondary);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--color-neutral);
+}
+
+/* ---------- Die + controls ---------- */
+.roller {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.die-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 88px;
+  height: 88px;
+  font-family: var(--font-secondary);
+  font-size: 2.75rem;
+  font-weight: 700;
+  color: var(--color-neutral);
+  background-color: white;
+  border: 3px solid var(--color-neutral);
+  border-radius: var(--radius-lg);
+  box-shadow: 6px 6px 0 var(--color-neutral);
+}
+
+.tip {
+  font-size: 0.9rem;
+  max-width: 40ch;
+}
+
+kbd {
+  font-family: var(--font-secondary);
+  font-size: 0.85em;
+  padding: 1px 6px;
+  background-color: white;
+  border: 1px solid var(--color-neutral);
+  border-bottom-width: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Keep / Dispose row — stacked on small screens */
+.choice {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 2px solid var(--color-neutral);
+  border-radius: var(--radius-sm);
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-neutral);
+  outline-offset: 2px;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Roll — the main action */
+.button-roll {
+  background-color: var(--color-neutral);
+  color: var(--color-text-light);
+}
+
+.button-roll:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-neutral) 80%, white);
+}
+
+/* Keep — green (Sketch 2) */
+.button-keep {
+  background-color: var(--color-secondary);
+  color: var(--color-text-dark);
+}
+
+.button-keep:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-secondary) 80%, black);
+}
+
+/* Dispose — red (Sketch 2) */
+.button-dispose {
+  background-color: var(--color-primary);
+  color: var(--color-text-light);
+}
+
+.button-dispose:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-primary) 80%, black);
+}
+
+/* Submit — gold */
+.button-submit {
+  background-color: var(--color-accent);
+  color: var(--color-text-dark);
+}
+
+.button-submit:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-accent) 80%, black);
+}
+
+/* Start over — outline only */
+.button-ghost {
+  background-color: transparent;
+  color: var(--color-text-dark);
+}
+
+.button-ghost:hover {
+  background-color: color-mix(in srgb, var(--color-neutral) 10%, transparent);
+}
+
+/* ---------- Message ---------- */
+.message {
+  min-height: 1.6em;   /* keeps layout steady when empty */
+  font-weight: 500;
+}
+
+/* ---------- Footer actions ---------- */
+.actions {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding-top: var(--spacing-md);
+  border-top: 2px dashed color-mix(in srgb, var(--color-neutral) 30%, transparent);
+}
+
+/* =========================================================
+   Larger screens (tablet / desktop, e.g. 1200px wide)
+   ========================================================= */
+@media (min-width: 700px) {
+  body {
+    padding: var(--spacing-xl);
+  }
+
+  .card {
+    padding: var(--spacing-xl);
+    gap: var(--spacing-lg);
+  }
+
+  .intro h1 {
+    font-size: 3rem;
+  }
+
+  .phone-base {
+    width: 80px;
+    height: 60px;
+  }
+
+  .phone-handset {
+    width: 130px;
+    height: 18px;
+  }
+
+  .phone-handset::before,
+  .phone-handset::after {
+    top: 8px;
+    width: 34px;
+    height: 24px;
+  }
+
+  .number {
+    font-size: 2.75rem;
+  }
+
+  .die {
+    width: 120px;
+    height: 120px;
+    font-size: 3.75rem;
+  }
+
+  /* Keep / Dispose side by side */
+  .choice,
+  .actions {
+    flex-direction: row;
+  }
+
+  .choice .button,
+  .actions .button {
+    flex: 1;
+  }
+}
